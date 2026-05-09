@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail: {{name}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f0f2f5; }
+        .card { display: inline-block; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); min-width: 300px; }
+        h1 { text-transform: capitalize; margin-bottom: 10px; }
+        img { width: 200px; background: #f8f9fa; border-radius: 50%; }
+        .stats-list { list-style: none; padding: 0; text-align: left; margin: 20px auto; display: inline-block; }
+        .stats-list li { margin: 8px 0; font-size: 1.1em; }
+        .type-badge { background: #ef5350; color: white; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; font-size: 0.9em; }
+        .back-btn { display: block; margin-top: 25px; color: #007bff; text-decoration: none; font-weight: bold; }
+        .back-btn:hover { text-decoration: underline; }
+        
+        /* Estilos para el nuevo botón de captura */
+        .catch-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .catch-btn:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{name}} (#{{id}})</h1>
+        <img src="{{img}}" alt="{{name}}">
+        
+        <p>Type: <span class="type-badge">{{type}}</span></p>
+
+        <h3>Base Stats:</h3>
+        <ul class="stats-list">
+            <li>❤️ <strong>HP:</strong> {{hp}}</li>
+            <li>⚔️ <strong>Attack:</strong> {{attack}}</li>
+            <li>🛡️ <strong>Defense:</strong> {{defense}}</li>
+            <li>⚡ <strong>Speed:</strong> {{speed}}</li>
+        </ul>
+
+        <!-- NUEVO: Formulario POST para capturar -->
+        <form action="/pokemon/catch/{{name}}" method="POST">
+            <button type="submit" class="catch-btn">Catch {{name}}!</button>
+        </form>
+
+        <a href="/" class="back-btn">← Back to Pokedex</a>
+    </div>
+</body>
+</html>

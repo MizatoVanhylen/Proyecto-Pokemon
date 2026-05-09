@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; }
+        .pokedex { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; }
+        .poke-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 150px; }
+        .poke-card a { text-decoration: none; color: #ef5350; font-weight: bold; text-transform: capitalize; }
+    </style>
+</head>
+<body>
+    <h1>{{title}}</h1>
+    <div class="pokedex">
+        {{#each pokemons}}
+        <div class="poke-card">
+            <!-- Usamos "this.name" porque así viene de la PokeAPI -->
+            <a href="/view/{{this.name}}">{{this.name}}</a>
+        </div>
+        {{/each}}
+    </div>
+</body>
+</html>
