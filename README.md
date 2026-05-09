@@ -1,4 +1,4 @@
-# ⚡ Pokedex API - Suicide Squad Edition
+# ⚡ Pokedex API - Denisse Romero
 
 API REST desarrollada con Node.js y Express para gestionar una colección de Pokémon capturados, utilizando el módulo `fs` para la persistencia de datos en un archivo JSON.
 
